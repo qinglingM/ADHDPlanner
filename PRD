@@ -1,0 +1,842 @@
+> **Product Requirement Document**
+Product: The Forgiving Planner
+Version: V1.0 MVP
+Updated: 2026-04-10
+Platform: iOS (primary) · Android (secondary)
+> 
+
+---
+
+# Part I · Product Foundation
+
+## 1. Product Overview
+
+### 1.1 Product Name
+
+The Forgiving Planner
+
+### 1.2 One-Line Positioning
+
+A planner that never punishes you — designed for minds that work differently.
+
+### 1.3 Core Problem
+
+Traditional productivity tools accumulate overdue tasks, red warnings, and failure history. For ADHD users these are not motivators — they are shame amplifiers that trigger cognitive overload, avoidance spirals, and total abandonment.
+
+### 1.4 Core Value Proposition
+
+- **External:** "You're not broken. Your old planners were."
+- **Internal moat:** A radical forgiveness mechanism and dopamine-releasing "reset" experience that rigid productivity apps cannot replicate.
+
+### 1.5 MVP Hypotheses
+
+1. If the system never highlights failure → users return more often
+2. If users see only 1–3 tasks per day → they start tasks more easily
+3. If a satisfying "reset" exists → users recover instead of abandoning the app
+
+---
+
+## 2. Target Users
+
+### 2.1 Primary Persona — "Xia"
+
+- **Age:** 18–35
+- **Identity:** Young professionals, freelancers, creators, students
+- **Traits:** Downloaded 10+ productivity apps, all abandoned. Visceral resistance to checkbox lists. One bad morning can derail an entire week.
+- **Core need:** A digital safe haven that welcomes them back no matter how long they've been away.
+
+### 2.2 Secondary Audience
+
+- Suspected/undiagnosed ADHD individuals
+- Anyone experiencing chronic productivity-tool burnout
+
+---
+
+## 3. Product Principles
+
+1. **Low friction > completeness** — Recording a thought must take < 3 seconds
+2. **Present > past** — UI only emphasizes "now"; yesterday does not exist
+3. **Acceptance > pressure** — Zero punishment, zero red alerts
+4. **Noise reduction > density** — Show less, breathe more
+5. **Positive feedback > failure tracking** — Only celebrate; never count what wasn't done
+
+---
+
+## 4. Scope
+
+### 4.1 MVP In-Scope
+
+- Onboarding flow
+- Quick task capture (text input)
+- Backlog pool (The Soil)
+- Today's Focus — Rule of 3
+- Task completion with reward feedback
+- Absolution Reset (one-tap forgiveness)
+- Silent Overnight Rollover
+- Positive-only Dashboard
+- Lightweight Settings
+- Splash screen & lightweight auth
+
+### 4.2 MVP Out-of-Scope
+
+- Sub-tasks / dependencies / project management
+- Tags, labels, priorities, categories
+- Team collaboration
+- Calendar integration / time-blocking
+- Failure or overdue statistics
+- Social features
+- Desktop / Web
+- Voice input (UI placeholder only)
+- AI task decomposition (placeholder only)
+
+---
+
+# Part II · Global Design System
+
+## 5. Core Metaphor — The Pothos Plant 🌿
+
+The entire app is a living terrarium. Tasks are leaves. Uncompleted tasks are not failures — they are fallen leaves returning to soil as nutrients, waiting to sprout again. The Reset button is "pruning" — it keeps the plant alive.
+
+---
+
+## 6. Color Palette
+
+| Role | Name | Hex | Usage |
+| --- | --- | --- | --- |
+| Canvas | Oatmeal White | #F7F5F0 | All backgrounds. Never use pure #FFF. |
+| Primary Action | Sage Green | #8A9A86 | CTA buttons, active highlights, focus ring |
+| Reward | Terracotta | #D4A373 | Completion glow, positive dashboard accents |
+| Body Text | Warm Charcoal | #3D3D3D | Primary text. Never pure #000. |
+| Secondary Text | Muted Stone | #9B9893 | Placeholders, hints, subtle labels |
+| Fade / Forgotten | Soft Ash | #E0DED8 | Fading tasks, dividers, disabled states |
+| Backlog Tint | Warm Linen | #F3F1EB | Backlog sheet background (slightly warmer) |
+| 🚫 BANNED | Alert Red | — | Never used anywhere. No red for any state. |
+
+---
+
+## 7. Typography
+
+- **Font:** System default — SF Pro (iOS), Roboto (Android)
+- **Scale:** All sizes 15% larger than platform defaults
+- **Line height:** 1.6× — generous breathing room
+- **Weight:** Regular for body; Medium for emphasis; Bold only in headings
+- **Max lines on cards:** 2 lines visible, then ellipsis (full text on Focus Screen)
+- **Max input length:** 500 characters
+
+---
+
+## 8. Shape Language
+
+- **Corner radius:** Minimum 20px on all cards, buttons, modals — use continuous squircle corners (not circular arcs)
+- **No 90° corners** on any interactive element
+- **Card style:** No hard drop shadows. Use very subtle 2–4px soft blur or no shadow at all
+- **Task cards:** May use slightly organic/irregular rounded shapes to feel "soft and alive"
+
+---
+
+## 9. Spacing & Layout
+
+- **Negative space is a feature.** When 1–3 cards are on screen, let them float in generous whitespace. Never compress to fill.
+- **Min tap target:** 48×48pt (Apple HIG / Material 3 accessibility)
+- **Card spacing:** Minimum 24pt between stacked cards
+- **Side margins:** 24pt
+- **Safe area:** Respect notch, Dynamic Island, home indicator on all screens
+
+---
+
+## 10. Motion Design
+
+### 10.1 Motion Principles
+
+All animations express: "acceptance", "dissolving", "sinking gently", "breathing", "fresh start".
+
+Animations must NEVER express: "warning", "flashing", "shaking", "error".
+
+### 10.2 Animation Spec
+
+| Trigger | Animation | Duration | Easing |
+| --- | --- | --- | --- |
+| Task created | Small leaf icon floats downward from input area | 300ms | ease-out |
+| Task → Active | Card rises from bottom, settles in center zone | 400ms | spring (gentle) |
+| Task completed | Card slides right, glows Terracotta, dissolves like a bubble | 500ms | ease-in-out |
+| Task → Backlog | Card fades and drifts downward off screen | 400ms | ease-in |
+| Reset triggered | All active cards lose opacity, shrink, drift down like falling leaves → screen "breathes" (slow fade to clean canvas) | 800–1200ms | ease-in + slow release |
+| Backlog opens | Slides up from bottom with soft parallax | 350ms | spring |
+| Empty state appears | Gentle fade-in with subtle scale 0.95→1.0 | 400ms | ease-out |
+
+---
+
+## 11. Haptic Feedback
+
+| Action | Haptic Type | Character |
+| --- | --- | --- |
+| Task created | Light impact | Quick, gentle "received" |
+| Task completed | Medium impact | Satisfying, crisp pop |
+| Reset hold building | Gradually intensifying continuous vibration | Tension building to release |
+| Reset confirmed | Heavy impact (single deep thud) | Deep exhale; letting go |
+| Drag task card | Selection tap | "Picked up" feel |
+
+---
+
+## 12. Sound Design (Optional Enhancement)
+
+- Task completed: soft single windchime note
+- Reset confirmed: gentle ambient exhale or water drop
+- No alert sounds, no error beeps, no urgency tones — ever
+
+---
+
+# Part III · Navigation Architecture
+
+## 13. Navigation Model
+
+**No bottom tab bar.** The app uses a single-screen-focused model:
+
+- **Home Screen** is the universe — users live here 90% of the time
+- **Backlog** slides up as a bottom sheet from Home
+- **Task Focus** is a full-screen overlay from tapping an active card
+- **Dashboard** accessed from a subtle icon on Home
+- **Settings** accessed from a subtle icon on Home
+
+This avoids the cognitive load of tab navigation and preserves the "tunnel vision" principle.
+
+---
+
+## 14. Complete Screen Map
+
+1. **Splash Screen** — App launch
+2. **Onboarding** — First-time use (5 screens + auth)
+3. **Home Screen** — Core experience (Brain Dump + Focus Zone + Reset)
+4. **Backlog Sheet** — Bottom sheet overlay on Home
+5. **Task Focus Screen** — Full-screen single-task + optional soft timer
+6. **Dashboard** — Positive-only statistics
+7. **Settings** — Minimal preferences
+8. **About** — Nested in Settings
+
+---
+
+# Part IV · Screen-by-Screen Specification
+
+## Screen 1: Splash
+
+### Purpose
+
+Brief brand impression while loading. Also silently executes overnight rollover check if needed.
+
+### Layout
+
+- Full screen, Oatmeal White background
+- Centered: App icon (stylized pothos leaf) + "The Forgiving Planner" in Medium weight
+- No loading bar, no spinner — just calm presence
+
+### Behavior
+
+- Duration: max 1.5 seconds
+- If overnight rollover needed → execute silently during this screen
+- Transition: fade out → Home Screen (or Onboarding if first launch)
+
+---
+
+## Screen 2: Onboarding (5 screens + Auth)
+
+### Purpose
+
+Build immediate trust. Tell the user: this is NOT another productivity app that will judge you. This is the single most critical moment — ADHD users burned by 10+ apps decide in seconds whether to stay.
+
+### Global Onboarding UI
+
+- Swipe left/right to navigate between screens
+- Dot indicators (5 dots) at bottom showing progress
+- "Skip" text link in top-right on screens 1–4 → jumps to Auth screen
+- Each screen: illustration (upper 50%) + headline + body text (lower 50%) + "Next" button
+
+### Screen 2a — "This Is Different"
+
+- **Illustration:** A wilted plant being gently watered, beginning to perk up
+- **Headline:** "This is not a to-do list that yells at you."
+- **Body:** "No overdue alerts. No guilt. Just a gentle space to start fresh, whenever you're ready."
+
+### Screen 2b — "Dump Everything"
+
+- **Illustration:** Scattered thoughts floating into a calm pool
+- **Headline:** "Throw anything in. Don't organize."
+- **Body:** "A random thought? A vague worry? Just type it. We'll hold it for you — no due dates, no labels."
+
+### Screen 2c — "Only Three"
+
+- **Illustration:** Three soft cards floating in wide open space
+- **Headline:** "Pick 1, 2, or 3 things. That's it."
+- **Body:** "Your brain doesn't need a list of 47 tasks. Just pull out a few for today."
+
+### Screen 2d — "It's OK to Reset"
+
+- **Illustration:** Cards gently dissolving into soil, green sprout emerging
+- **Headline:** "Didn't finish? That's completely fine."
+- **Body:** "Hit reset anytime. Unfinished tasks go back to the pool — no record, no shame. Tomorrow is a fresh page."
+
+### Screen 2e — "Let's Begin"
+
+- **Illustration:** A single vibrant pothos leaf
+- **Headline:** "You're not broken. Let's start."
+- **CTA:** "Create My Space" (large, Sage Green, centered)
+- Skip link hidden on this screen
+
+### Screen 2f — Lightweight Auth
+
+- Same calm visual style
+- Three options in order:
+    1. "Continue with Apple" (Sign in with Apple)
+    2. "Continue with Google"
+    3. "Continue with Email" (email + password only, no phone verification)
+- After auth: capture timezone silently from device → drop into Home Screen
+- Onboarding shown only once; flag stored as `onboarding_completed`
+
+---
+
+## Screen 3: Home Screen (Core Experience) ⭐
+
+### Purpose
+
+The heart of the app. Users spend 90% of time here. Unifies three actions: capture → focus → reset.
+
+### Layout — Three Vertical Zones
+
+### Zone A — Top: Brain Dump Input (fixed at top)
+
+- **Component:** Wide, borderless text input spanning full width
+- **Placeholder text** (rotates gently):
+    - "What's on your mind?"
+    - "Drop a thought here…"
+    - "Anything, really. No pressure."
+- **Right of input:** Send button (subtle arrow icon, Sage Green)
+- **Left of input:** Microphone icon (greyed out in V1; tap shows "Coming soon" toast)
+- **On submit:**
+    - Task created → status: backlog
+    - Input clears
+    - Small leaf icon floats downward toward bottom (300ms)
+    - Light haptic
+    - Backlog counter increments
+- **Empty input:** Send button disabled (greyed); no error message
+
+### Zone B — Center: Focus Zone (~65% of screen height)
+
+**Empty State (0 active tasks):**
+
+- Large breathing whitespace
+- Centered illustration: small pothos sprout
+- Text: "Pull something from below whenever you're ready."
+- Subtle pulsing downward arrow pointing to Backlog entry
+
+**Active State (1–3 tasks):**
+
+- Cards vertically stacked, centered, 24pt spacing, 24pt side margins
+- Each card shows only task text — NO date, tag, priority, or badge
+- Card visual: Oatmeal White on Oatmeal White, differentiated by subtle shadow or thin Sage Green left accent border
+- **Card interactions:**
+    - **Tap** → Navigate to Task Focus Screen
+    - **Swipe right (past 40% threshold)** → Complete task
+        - During swipe: background transitions Oatmeal → Terracotta gradient
+        - Past threshold: completion animation + medium haptic + optional chime
+        - Below threshold: card springs back
+    - **Swipe left (short)** → Reveals "Return to Pool" action
+        - Sage Green area with downward arrow icon
+        - Confirm by completing swipe → card animates downward, returns to backlog
+    - **Long press** → Slight lift + shadow (drag mode) for reordering among active cards
+
+### Zone C — Bottom: Safety Net Strip (fixed above home indicator)
+
+- **Left:** Backlog entry — pill-shaped button "Pool ↑"
+    - Small counter badge showing backlog count — Muted Stone color, NOT red
+    - Tap → opens Backlog Sheet
+- **Center:** Reset Button — "The Absolution Reset"
+    - Circular, 64pt diameter, Sage Green outline
+    - Icon: stylized refresh/leaf
+    - **Long press 800ms to activate:**
+        - During hold: button fills with Sage Green radially; haptic builds
+        - At 800ms: triggers Reset
+        - Release early: fill resets, no action
+        - On trigger: falling leaves animation → clean canvas → deep thud haptic → healing message center-screen 2 sec then fades
+    - **If 0 active tasks:** Shows "Already light. You're good. 🌿"
+- **Right:** Two small icons
+    - Dashboard icon (sprout) → Dashboard Screen
+    - Settings icon (gear) → Settings Screen
+
+### Healing Messages Pool (random, one per reset)
+
+- "Take a deep breath. Let's start again."
+- "Yesterday is cleared. Today is still yours."
+- "It's okay. Right now is a perfectly good time to begin."
+- "You chose to let go. That takes courage."
+- "Clean slate. No strings attached."
+
+### Home State Summary
+
+| State | Focus Zone Shows | Reset Button |
+| --- | --- | --- |
+| 0 active + 0 backlog | "Drop a thought above to get started" | Shows "Already light" on press |
+| 0 active + N backlog | "Pull something from below" | Shows "Already light" on press |
+| 1–3 active | Task cards | Fully functional |
+
+---
+
+## Screen 4: Backlog Sheet (The Soil)
+
+### Purpose
+
+View and manage the full pool of unprocessed thoughts/tasks.
+
+### Presentation
+
+- **Type:** Bottom sheet — half-screen default, draggable to near-full
+- **Background:** Warm Linen (#F3F1EB)
+- **Drag indicator:** Centered pill at top
+
+### Layout
+
+- **Header:** "Your Pool" (left, Medium) + item count (Muted Stone) + Close (×) top-right
+- **List:** Vertical scroll, each item is a single row of task text only
+    - No dates, no timestamps, no color coding, no priority
+    - Sorted by creation date descending (newest first)
+    - Paginated: load 50 at a time on scroll
+- **Empty state:** "Nothing here yet. Drop a thought from the top of your screen." + empty soil illustration
+
+### Item Interactions
+
+- **Tap** → Inline edit: text field replaces row, keyboard appears, confirm (✓) / cancel (×)
+- **Swipe right** → "Add to Today" (Sage Green + upward arrow)
+    - If active < 3: item animates upward into Focus Zone
+    - If active = 3: gentle toast "You already have 3 for today. Swap one out first?"
+- **Swipe left** → "Delete" (Soft Ash + trash icon — NOT red)
+    - Item fades out → 5-second undo toast: "Removed. Undo?"
+    - No "Are you sure?" confirmation modal
+- **Long press** → Drag to reorder within backlog
+
+---
+
+## Screen 5: Task Focus Screen
+
+### Purpose
+
+Full-screen, distraction-free single-task view with optional Soft Focus Timer.
+
+### Presentation
+
+- Full-screen modal, slides up from card tap
+- Oatmeal White background, extra generous whitespace
+
+### Layout
+
+- **Top-left:** Back arrow → Home
+- **Upper third:** Task text, 1.3× body font, centered, max 3 visible lines before scroll
+- **Middle:** Soft Focus Timer
+    - A large, slow-breathing circle of Sage Green light (gently expands/contracts)
+    - **No numbers. No countdown digits. No seconds ticking.**
+    - Glow slowly shrinks over set duration (default 25 min) — user never sees exact time
+    - Below glow: "Take your time." (Muted Stone)
+    - **Tap glow** → Start focus session
+    - **Tap again** → Pause (glow freezes)
+    - **Glow completes** → Gentle chime + medium haptic → "Nice. You gave it your focus."
+    - **User leaves early** → No penalty, no "you quit" message
+    - Timer is optional — user can just view task without engaging it
+- **Bottom:** Two buttons
+    - "Done" (Sage Green filled) → completes task, animation, back to Home
+    - "Not today" (text link, Muted Stone) → returns task to Backlog, back to Home
+
+### V1 Scope Note
+
+Soft Focus Timer is P1. V1 minimum: task text full-screen + "Done" + "Not today". Timer added in V1.1.
+
+---
+
+## Screen 6: Dashboard (Positive-Only)
+
+### Purpose
+
+Reshape self-perception with only positive data. Answers "Look at what you did" — never "Look at what you didn't."
+
+### Presentation
+
+- Full screen from Home bottom-right icon
+- Back arrow top-left → Home
+
+### Layout
+
+- **Header:** "Your Growth 🌿" (left-aligned)
+- **Period toggle:** "This Week" / "This Month" / "All Time" — horizontal pill selector
+- **Card 1 — Completions**
+    - Large number in Terracotta (e.g., "12")
+    - Label: "things you got done"
+    - Subtle leaf-growing illustration
+- **Card 2 — Resets**
+    - Large number in Sage Green (e.g., "4")
+    - Label: "times you chose to start fresh"
+    - Subtitle: "That's self-compassion, not failure." (Muted Stone)
+- **Card 3 — Streak (optional V1)**
+    - "You've shown up for 5 days" (any day with 1+ action: create, complete, or reset)
+    - Streak breaks are NEVER shown. If streak = 0: card simply doesn't appear.
+- **Card 4 — Last Win**
+    - "Your most recent completion: [task text]"
+    - Relative time: "2 hours ago" / "Yesterday"
+
+### Data Rules
+
+- **NEVER display:** unfinished count, overdue rate, failure rate, backlog size warning
+- Resets always framed as positive self-care acts
+- Zero data state: "Your story starts with the first small thing you do."
+
+---
+
+## Screen 7: Settings
+
+### Purpose
+
+Minimal, non-overwhelming preferences.
+
+### Layout — Grouped List
+
+**Group 1 — Preferences**
+
+- Focus Timer Duration → picker: 5 / 10 / 15 / 25 / 30 min (default: 25)
+- Haptic Feedback → toggle (default: on)
+- Sound Effects → toggle (default: on)
+
+**Group 2 — Data**
+
+- Clear All Tasks → confirm: "This will remove everything. Start completely fresh?" — button says "Fresh Start" NOT "Delete All"
+- Export My Data → generates plain text file
+
+**Group 3 — Account**
+
+- Account Info → email / sign-in method
+- Sign Out
+- Delete Account → confirmation, follows platform data deletion guidelines
+
+**Group 4 — About**
+
+- About The Forgiving Planner → About Screen
+- Send Feedback → email compose
+- Rate This App → App Store / Play Store
+- Version → inline display
+
+---
+
+## Screen 8: About
+
+- App name + version
+- Philosophy paragraph
+- Credits
+- Links: Privacy Policy, Terms of Service
+
+---
+
+# Part V · Task Lifecycle (Functional Definition)
+
+## 15. Task Attributes
+
+| Attribute | Description | User-Visible? |
+| --- | --- | --- |
+| Content | Task text entered by user (max 500 chars) | Yes |
+| Status | Current lifecycle state | Indirectly (determines which zone) |
+| Creation source | How created (manual_input; future: voice, AI) | No |
+| Completion time | When completed | Only on Dashboard as relative time |
+| Sort order | Position in current list | Indirectly (visual order) |
+
+---
+
+## 16. Status Definitions
+
+| Status | Meaning | Appears In |
+| --- | --- | --- |
+| **backlog** | In the pool, waiting | Backlog Sheet |
+| **active** | In today's Focus Zone | Home center |
+| **completed** | Done | Dashboard data only |
+| **archived** | Soft-deleted by user | Nowhere (retained for export) |
+
+---
+
+## 17. Allowed Status Transitions
+
+- **backlog → active** — user pulls to today (max 3 active)
+- **active → completed** — user swipes to complete
+- **active → backlog** — user returns to pool / Reset / overnight rollover
+- **backlog → archived** — user deletes from backlog
+- **completed → (terminal)** — no further transitions
+
+### Hard Constraints
+
+- Maximum 3 tasks in active at any time
+- Completed tasks never appear in Backlog or Focus Zone
+- Archived tasks never appear anywhere in UI
+
+---
+
+# Part VI · Core User Flows
+
+## Flow 1: First Launch
+
+1. Open app → Splash (1.5s)
+2. Onboarding screens 1→2→3→4→5 (swipe or "Next")
+3. Auth screen (Apple / Google / Email)
+4. Account created → timezone captured
+5. Home Screen empty state: "Drop a thought above to get started."
+
+## Flow 2: Capture a Task
+
+1. Home Screen → tap input field → keyboard
+2. Type anything → tap Send or Enter
+3. Input clears; leaf float animation; light haptic
+4. Task → backlog; counter increments
+
+## Flow 3: Pull Tasks to Today
+
+1. Tap "Pool" → Backlog Sheet slides up
+2. Swipe right on a task → "Add to Today"
+3. If active < 3 → task animates up into Focus Zone
+4. If active = 3 → toast: "You already have 3. Swap one out first?"
+5. Repeat for up to 3 total
+
+## Flow 4: Complete a Task
+
+1. Swipe active card right past 40% threshold
+2. Terracotta glow → bubble dissolve animation
+3. Medium haptic + chime
+4. Status → completed; card removed
+5. Dashboard count increments
+
+## Flow 5: Return a Task to Pool
+
+1. Swipe active card left → "Return to Pool" revealed
+2. Complete swipe → card drifts downward
+3. Status → backlog; no judgment text
+
+## Flow 6: The Absolution Reset
+
+1. Long-press Reset button (center bottom)
+2. Button fills Sage Green over 800ms; haptic builds
+3. At 800ms → Reset fires
+4. All active cards: falling leaves animation (800–1200ms)
+5. Screen clears; deep thud haptic
+6. Healing message fades in center (2s) → fades out
+7. All active → backlog; reset event recorded
+
+## Flow 7: Silent Overnight Rollover
+
+1. User had active tasks at bedtime, fell asleep
+2. Next morning opens app
+3. During Splash: system checks "rollover done today?"
+4. If not → silently moves all active → backlog; records overnight event
+5. User sees clean Home — NO "unfinished" warning
+
+## Flow 8: Soft Focus Timer
+
+1. Tap active card → Focus Screen
+2. Tap breathing glow → session starts
+3. Glow slowly contracts (default 25 min)
+4. Leave anytime — zero penalty
+5. Glow completes → chime + haptic + "Nice. You gave it your focus."
+6. "Done" → complete task → Home
+7. "Not today" → return to backlog → Home
+
+## Flow 9: Edit Backlog Task
+
+1. Open Backlog Sheet → tap task row
+2. Inline edit activates, keyboard appears
+3. Modify text → tap ✓ to save / × to cancel
+
+## Flow 10: Delete Backlog Task
+
+1. Open Backlog Sheet → swipe left on task
+2. "Delete" revealed (Soft Ash, NOT red)
+3. Complete swipe → item fades → status: archived
+4. Undo toast 5 seconds: "Removed. Undo?"
+
+## Flow 11: Return After 30 Days Absence
+
+1. Open app → Splash → rollover check (clears any stale active)
+2. Home Screen clean, empty Focus Zone
+3. Optional: gentle "Hey. Good to see you. 🌿"
+4. No guilt trip, no "you've been away" statistics
+
+---
+
+# Part VII · Copywriting & Tone of Voice
+
+## 18. Voice Principles
+
+- **Warm, not clinical.** Supportive friend, not therapist or coach.
+- **Brief, not verbose.** ADHD users cannot process long paragraphs in-app.
+- **Permission-giving, not commanding.** "Whenever you're ready" > "Start now."
+- **Never judgmental.** No implied criticism for inaction.
+
+---
+
+## 19. Banned Phrases
+
+These words/phrases must NEVER appear anywhere in the app:
+
+- Overdue / Past due / Late / Expired
+- Failed / Failure / Missed
+- "You have X tasks remaining"
+- "Your productivity score"
+- You should / You need to / You must
+- "Task backlog is growing"
+- Falling behind
+- Try harder
+- "Streak broken"
+
+---
+
+## 20. Approved Copy Patterns
+
+| Context | Copy |
+| --- | --- |
+| Empty Focus Zone | "Pull something from below whenever you're ready." |
+| Task created | "Got it." / "Caught." / (no text, just animation) |
+| Active zone full | "You already have 3 for today. Swap one out first?" |
+| Reset with no tasks | "Already light. You're good. 🌿" |
+| After reset | "Take a deep breath. Let's start again." |
+| After completion | (Animation only — or optionally: "Nice.") |
+| New user, 0 data | "Your story starts with the first small thing you do." |
+| Dashboard resets | "X times you chose to start fresh — that's self-compassion." |
+| Long absence return | "Hey. Good to see you. 🌿" |
+| Network error | "Couldn't save that one. Try again?" (no red, no ⚠️) |
+
+---
+
+# Part VIII · Edge Cases & Error Handling
+
+## 21. Edge Case Table
+
+| Scenario | Behavior |
+| --- | --- |
+| Empty input submitted | Send button disabled when input empty. No error shown. |
+| 4th task added to active | Gentle toast: "You already have 3 for today. Swap one out first?" |
+| Reset with 0 active | No error. Shows: "Already light. You're good. 🌿" |
+| Rapid Reset spam | Idempotent. First takes effect; subsequent during animation ignored. |
+| Rollover already done today | Idempotent check. Skip silently. |
+| Timezone change (travel) | Use device current timezone. Update stored timezone on each app open. |
+| Network failure (task create) | Non-alarming toast: "Couldn't save that one. Try again?" No red, no ⚠️. |
+| Network failure (Reset) | Optimistic UI: play animation immediately. Retry in background. |
+| 500+ backlog items | Paginated (50 per batch). NO "too many tasks" warning. |
+| 30-day absence | Clean Home. Optional: "Hey. Good to see you. 🌿" No guilt. |
+| All tasks deleted, empty everywhere | Home: "Drop a thought above". Dashboard: "Your story starts…" |
+| Very long task text (200+ chars) | Max 500 chars. Cards truncate at 2 lines with ellipsis. Full text on Focus Screen. |
+
+---
+
+# Part IX · Analytics & Success Metrics
+
+## 22. Core Events
+
+| Event | Trigger | Key Properties |
+| --- | --- | --- |
+| onboarding_started | User sees Screen 1 | — |
+| onboarding_completed | Auth finished | skipped (bool) |
+| task_created | Task submitted | source |
+| task_activated | Backlog → Active | active_count_after |
+| task_deactivated | Active → Backlog | source (manual / reset / rollover) |
+| task_completed | Swipe complete | — |
+| task_deleted | Backlog swipe delete | — |
+| reset_triggered | Long-press Reset | tasks_reset_count |
+| rollover_executed | Overnight auto-reset | tasks_rolled_count |
+| focus_started | Timer tapped | — |
+| focus_completed | Timer finished naturally | duration_setting |
+| backlog_opened | Sheet opened | backlog_count |
+| dashboard_opened | Screen opened | — |
+
+All events carry: user_id, timestamp, session_id.
+
+---
+
+## 23. Success Metrics
+
+1. **D1 / D7 retention**
+2. Average daily opens per user
+3. Tasks created per user per day
+4. Tasks completed per user per day
+5. Reset usage rate (% of days with at least 1 reset)
+6. Week-1 activation: % completing at least 1 task
+7. Post-reset retention: % who use reset and return next day
+
+---
+
+# Part X · Development Priorities & Acceptance
+
+## 24. Priority Tiers
+
+### P0 — The Soul (must ship)
+
+- Splash + Onboarding + Auth
+- Home: Brain Dump input
+- Home: Focus Zone (Rule of 3)
+- Backlog Sheet
+- Task completion (swipe right)
+- Absolution Reset (long-press)
+- Silent Overnight Rollover
+
+### P1 — The Body
+
+- Dashboard (positive-only)
+- Task edit & delete in Backlog
+- Motion animations (completion, reset, transitions)
+- Haptic feedback
+- Settings screen
+
+### P2 — The Spark (post-MVP)
+
+- Soft Focus Timer
+- Sound design
+- Voice input
+- AI task decomposition
+- Widget / Watch companion
+
+---
+
+## 25. Acceptance Criteria
+
+### Functional
+
+1. User can create a task in under 3 seconds
+2. New tasks default to backlog
+3. Active tasks never exceed 3
+4. Active tasks can be completed via swipe
+5. Reset moves all active → backlog in one action
+6. Next-day open auto-clears yesterday's active (no warning)
+7. Dashboard shows zero negative/failure data
+
+### Experience
+
+1. No screen contains "overdue", "failed", "missed", or any banned phrases
+2. Home screen information density is visibly lower than any mainstream todo app
+3. Reset has clear multi-sensory feedback (visual + haptic)
+4. Overall visual and copy tone is consistently warm and non-judgmental
+5. All error messages follow the gentle copywriting guidelines
+
+---
+
+# Part XI · Future Roadmap (Post-MVP)
+
+- AI natural language parsing for task input
+- AI decomposition: break large tasks into 5-min micro-tasks
+- Voice input (real implementation)
+- Enhanced Soft Focus modes (ambient sounds, breathing guide)
+- Personalized healing message system (learns user preferences)
+- iOS Widget for quick capture
+- Apple Watch / wearable lightweight entry point
+- Richer positive data insights
+- Notification system: gentle, opt-in "good morning" nudge (NEVER task reminders)
+- Dark mode ("Night Soil" theme — warm dark palette, not pure black)
+- Localization: English, Simplified Chinese, Japanese, Korean
+
+---
+
+# Part XII · Implementation Notes for Claude Code
+
+1. **MVP scope only.** Do not expand into P2 features without explicit request.
+2. **All failure/overdue/punishment UI and copy is banned by default.** If any string could be interpreted as judgmental, rewrite it.
+3. **All core status transitions must be idempotent and auditable.** Every reset and rollover writes an event.
+4. **Rollover uses "first open today" client-side check** — not a server cron job. Simpler and more reliable for MVP.
+5. **Copy and color values must be parameterized** (config file or constants) for easy tuning.
+6. **Prioritize flow completeness over polish.** Get all P0 flows working end-to-end before adding animations.
+7. **Reserve extension points** for future AI task decomposition (input processing pipeline) and voice input (input source abstraction).
+8. **When in doubt about any UI decision, choose the option that shows less information and creates less pressure.**

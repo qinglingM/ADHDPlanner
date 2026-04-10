@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
+@theme {
+  /* Aura Palette: Crisp, ethereal, and immersive */
+  --color-canvas: #FAFCFC; 
+  
+  --color-aura-mint: #BCEEE4;  
+  --color-aura-lemon: #EBF1CA; 
+  --color-aura-pink: #F8D8E5;  
+  --color-aura-cyan: #C9EAEB;  
+
+  --color-sage: #BCEEE4;       
+  --color-terracotta: #F8D8E5; 
+  
+  --color-charcoal: #3D4446; 
+  --color-stone: #98A2A5;    
+  --color-ash: #EEF4F5;      
+  --color-linen: #F3F8F8;    
+  
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --shadow-elevated: 0 16px 50px -8px rgba(64, 72, 74, 0.08);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  font-size: 112%; 
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
+
+/* --- Advanced Animations --- */
+
+@keyframes aura-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10px, -20px) scale(1.1); }
+  66% { transform: translate(-15px, 15px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes breathing {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes slow-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+.animate-breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+
+.animate-aura-slow {
+  animation: aura-drift 25s ease-in-out infinite alternate;
+}
+
+/* --- Immersive Utilities --- */
+
+.bg-aura-gradient {
+  background-color: var(--color-canvas);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+  background: rgba(61, 68, 70, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Base interactive reset */
+input, button, textarea {
+  border-radius: 20px;
+}
+
+.safe-pb { padding-bottom: env(safe-area-inset-bottom, 24px); }
+.safe-pt { padding-top: env(safe-area-inset-top, 24px); }
+
+/* Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
