@@ -39,12 +39,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ensure all interactive elements have a minimum 44×44 touch target */
-button, [role="button"], a { min-height: 44px; min-width: 44px; }
-
-/* Prevent iOS zoom on input focus */
-input, textarea, select { font-size: max(16px, 1em); }
-
 /* --- Advanced Animations --- */
 
 @keyframes aura-drift {
@@ -120,8 +114,3 @@ input, button {
 
 /* Smooth momentum scrolling for overflow containers on iOS */
 .scroll-smooth-ios { -webkit-overflow-scrolling: touch; }
-
-/* Responsive spacing scale — tighter on small screens */
-@media (max-height: 667px) {
-  .short-screen\:scale-90 { transform: scale(0.9); transform-origin: center; }
-}

@@ -28,7 +28,7 @@ export default function AboutClient() {
           </div>
           
           <h2 className="text-xl sm:text-2xl font-sans font-light text-white mb-2 tracking-wide">
-            Forgiving Planner
+            Pothos
           </h2>
           <p className="text-xs sm:text-sm font-sans text-white/50 mb-8 sm:mb-12 uppercase tracking-widest">
             Version 1.0

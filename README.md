@@ -1,6 +1,6 @@
 # ADHDPlanner
 
-**Forgiving Planner** MVP for ADHD-friendly planning: Next.js App Router + TypeScript + Tailwind + Ant Design (mock data in `src/lib/mockData.ts`).
+**Pothos** MVP for ADHD-friendly planning: Next.js App Router + TypeScript + Tailwind + Ant Design (mock data in `src/lib/mockData.ts`).
 
 ## Run locally
 

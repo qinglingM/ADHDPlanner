@@ -128,7 +128,7 @@ export default function SettingsClient() {
 
         {/* Version */}
         <div className="text-center pb-8 opacity-50">
-          <p className="text-sm font-sans font-light text-white tracking-widest uppercase">Forgiving Planner</p>
+          <p className="text-sm font-sans font-light text-white tracking-widest uppercase">Pothos</p>
           <p className="text-xs font-sans text-white/60 mt-1">Version 1.0</p>
         </div>
       </div>

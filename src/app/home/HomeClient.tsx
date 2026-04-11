@@ -172,7 +172,7 @@ export default function HomeClient() {
       <div className="pt-6 sm:pt-8 pb-3 sm:pb-4 flex justify-between items-start">
         <div className="flex flex-col">
           <h1 className="text-[clamp(1.6rem,7vw,2rem)] font-sans text-white tracking-tight leading-tight">
-            Forgiving <span className="font-bold">Planner</span>
+            Pothos
           </h1>
         </div>
         <button 

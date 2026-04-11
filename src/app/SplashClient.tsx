@@ -39,7 +39,7 @@ export default function SplashClient() {
           />
         </div>
         <h1 className="text-[clamp(1.25rem,5vw,1.5rem)] font-sans text-white tracking-wide">
-          Forgiving Planner <span className="opacity-50">|</span>
+          Pothos <span className="opacity-50">|</span>
         </h1>
         <p className="font-dotted text-white/60 text-sm max-w-[80vw] text-center mt-6 leading-relaxed tracking-wider">
           Combining frosted glass, dynamic gradients, and a mix of clean sans-serif and dot-matrix typography creates a calm, distraction-free environment.

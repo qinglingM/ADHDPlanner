@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Forgiving Planner",
+  title: "Pothos",
   description: "A calm, distraction-free environment",
 };
 
