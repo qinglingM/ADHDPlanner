@@ -1,25 +1,25 @@
 # ADHDPlanner
 
-面向 ADHD 的 **Forgiving Planner（宽恕规划器）** MVP：Next.js App Router + TypeScript + Tailwind + Ant Design（假数据，见 `src/lib/mockData.ts`）。
+**Forgiving Planner** MVP for ADHD-friendly planning: Next.js App Router + TypeScript + Tailwind + Ant Design (mock data in `src/lib/mockData.ts`).
 
-## 本地运行
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-浏览器打开 [http://localhost:3000](http://localhost:3000)。
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 构建
+## Build
 
 ```bash
 npm run build
 ```
 
-## 技术栈
+## Stack
 
-- Next.js 15、React 19、TypeScript
-- Tailwind CSS、Framer Motion、Lucide
+- Next.js 15, React 19, TypeScript
+- Tailwind CSS, Framer Motion, Lucide
 
-更多产品说明见仓库内 `PRD`。
+More product notes are in the `PRD` file in this repo.

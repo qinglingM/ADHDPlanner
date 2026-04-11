@@ -1,50 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  /* Aura Palette: Crisp, ethereal, and immersive */
-  --color-canvas: #FAFCFC; 
+  --color-canvas: #8FA8B7; /* Light dusty blue base */
   
-  --color-aura-mint: #BCEEE4;  
-  --color-aura-lemon: #EBF1CA; 
-  --color-aura-pink: #F8D8E5;  
-  --color-aura-cyan: #C9EAEB;  
+  --color-aura-mint: #DFBCA5;  /* Warm peach */
+  --color-aura-lemon: #E8D9CE; /* Pale light glow */
+  --color-aura-pink: #F0C9D6;  /* Soft light pink */
+  --color-aura-cyan: #8DB4CB;  /* Soft blue */
+  --color-aura-brown: #C5A898; 
 
-  --color-sage: #BCEEE4;       
-  --color-terracotta: #F8D8E5; 
+  --color-sage: #8FA8B7;       
+  --color-terracotta: #DFBCA5; 
   
-  --color-charcoal: #3D4446; 
-  --color-stone: #98A2A5;    
-  --color-ash: #EEF4F5;      
-  --color-linen: #F3F8F8;    
+  --color-charcoal: #121A16; 
+  --color-stone: #E1E8E3;    
+  --color-ash: #FAFCFC;      
+  --color-linen: #FFFFFF;    
   
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  
-  --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
-  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-  --shadow-elevated: 0 16px 50px -8px rgba(64, 72, 74, 0.08);
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-dotted: var(--font-dotted), "Courier New", Courier, monospace;
 }
 
 :root {
-  font-size: 112%; 
+  /* Fluid root size: 100% on ≤360px screens → 112% on ≥430px screens */
+  font-size: clamp(100%, 0.35vw + 97%, 112%);
 }
 
 body {
-  background-color: var(--color-canvas);
-  color: var(--color-charcoal);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #FFFFFF;
   font-family: var(--font-sans);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Ensure all interactive elements have a minimum 44×44 touch target */
+button, [role="button"], a { min-height: 44px; min-width: 44px; }
+
+/* Prevent iOS zoom on input focus */
+input, textarea, select { font-size: max(16px, 1em); }
 
 /* --- Advanced Animations --- */
 
 @keyframes aura-drift {
   0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(10px, -20px) scale(1.1); }
-  66% { transform: translate(-15px, 15px) scale(0.9); }
+  33% { transform: translate(15px, -25px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
   100% { transform: translate(0, 0) scale(1); }
 }
 
@@ -54,53 +60,55 @@ body {
   100% { transform: scale(1); opacity: 0.8; }
 }
 
-@keyframes slow-spin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
-
 .animate-breathing {
   animation: breathing 4s ease-in-out infinite;
 }
 
 .animate-aura-slow {
-  animation: aura-drift 25s ease-in-out infinite alternate;
+  animation: aura-drift 20s ease-in-out infinite alternate;
 }
 
 /* --- Immersive Utilities --- */
 
-.bg-aura-gradient {
-  background-color: var(--color-canvas);
-  position: relative;
-  overflow: hidden;
+.bg-canvas {
+  background: linear-gradient(180deg, #8FA8B7 0%, #9EB7C7 100%);
+  /* Solid gradient only — no frosted-glass backdrop stacking on the page shell. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Glassmorphism Classes */
 .glass {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .glass-dark {
-  background: rgba(61, 68, 70, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: var(--shadow-glass);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-heavy {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(48px);
+  -webkit-backdrop-filter: blur(48px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 /* Base interactive reset */
-input, button, textarea {
-  border-radius: 20px;
+input, button {
+  border-radius: 9999px; /* Fully rounded capsules */
 }
 
 .safe-pb { padding-bottom: env(safe-area-inset-bottom, 24px); }
@@ -109,3 +117,11 @@ input, button, textarea {
 /* Hide Scrollbar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Smooth momentum scrolling for overflow containers on iOS */
+.scroll-smooth-ios { -webkit-overflow-scrolling: touch; }
+
+/* Responsive spacing scale — tighter on small screens */
+@media (max-height: 667px) {
+  .short-screen\:scale-90 { transform: scale(0.9); transform-origin: center; }
+}
